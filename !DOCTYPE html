@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Match Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      padding: 30px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    #targetColor {
+      width: 150px;
+      height: 150px;
+      margin: 20px auto;
+      border-radius: 16px;
+      border: 3px solid #333;
+    }
+
+    #choices {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .choice {
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 2px solid #555;
+      transition: 0.2s;
+    }
+
+    .choice:hover {
+      transform: scale(1.05);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Color Match Game</h1>
+  <p>Pick the color that matches the target!</p>
+
+  <h2>Score: <span id="score">0</span></h2>
+
+  <div id="targetColor"></div>
+
+  <div id="choices"></div>
+
+  <p id="result"></p>
+
+  <button onclick="startGame()">New Round</button>
+
+  <script>
+    const colors = [
+      "red", "blue", "green", "yellow",
+      "purple", "orange", "pink", "brown"
+    ];
+
+    let correctColor = "";
+    let score = 0;
+
+    const targetColor = document.getElementById("targetColor");
+    const choices = document.getElementById("choices");
+    const result = document.getElementById("result");
+    const scoreDisplay = document.getElementById("score");
+
+    function getRandomColors() {
+      let shuffled = [...colors].sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, 4);
+    }
+
+    function startGame() {
+      result.textContent = "";
+      choices.innerHTML = "";
+
+      let options = getRandomColors();
+      correctColor = options[Math.floor(Math.random() * options.length)];
+
+      targetColor.style.background = correctColor;
+
+      options.forEach(color => {
+        const div = document.createElement("div");
+        div.classList.add("choice");
+        div.style.background = color;
+
+        div.onclick = function () {
+          if (color === correctColor) {
+            score++;
+            result.textContent = "Correct!";
+          } else {
+            result.textContent = "Wrong! Correct answer was " + correctColor;
+          }
+
+          scoreDisplay.textContent = score;
+        };
+
+        choices.appendChild(div);
+      });
+    }
+
+    startGame();
+  </script>
+
+</body>
+</html>
